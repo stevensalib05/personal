@@ -1,16 +1,14 @@
 .app-shell {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top, rgba(99, 102, 241, 0.14), transparent 28%),
-    linear-gradient(180deg, #0b1020 0%, #070a12 100%);
+  background: var(--bg);
 }
 
-.page {
-  width: min(1120px, calc(100% - 2rem));
+.container {
+  width: min(1120px, calc(100% - 3rem));
   margin: 0 auto;
-  padding: 2rem 0 4rem;
 }
 
+/* ── Hero (unchanged) ─────────────────────────── */
 .hero-section {
   position: relative;
   width: 100%;
@@ -54,23 +52,6 @@
   margin: 1rem 0 1.4rem;
 }
 
-.section-kicker,
-.timeline-period,
-.project-label,
-.timeline-org {
-  font-family: var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.section-kicker,
-.timeline-period,
-.project-label {
-  color: var(--accent);
-  font-size: 0.75rem;
-}
-
-/* ── Hero entrance animation ──────────────────── */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -103,11 +84,7 @@
   max-width: 10ch;
 }
 
-.hero-copy,
-.section-copy p,
-.timeline-summary,
-.project-card p,
-.writing-item p {
+.hero-copy {
   color: var(--text);
   font-size: 1rem;
   line-height: 1.8;
@@ -120,209 +97,454 @@
   flex-wrap: wrap;
 }
 
+/* ── Block buttons ────────────────────────────── */
 .primary-action,
 .secondary-action,
-.contact-link {
+.dark-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  padding: 0.9rem 1.2rem;
+  border-radius: 0;
+  padding: 0.9rem 1.3rem;
   font-family: var(--mono);
+  font-size: 0.9rem;
   text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .primary-action {
   background: var(--accent);
+  border: 1px solid var(--accent);
   color: #0b1020;
 }
 
-.secondary-action,
-.contact-link {
-  border: 1px solid var(--border);
+.secondary-action {
+  border: 1px solid var(--border-strong);
   color: var(--text-h);
   background: rgba(255, 255, 255, 0.02);
 }
 
-.section-block {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 2rem;
-  padding: 4rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  scroll-margin-top: 4.5rem;
-}
-
-.section-heading h2 {
-  margin: 0.5rem 0 0;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  line-height: 1.1;
-}
-
-.section-copy {
-  display: grid;
-  gap: 1rem;
-  max-width: 760px;
-}
-
-.timeline,
-.project-grid,
-.writing-list {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.timeline-item,
-.project-card,
-.writing-item {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
-  box-shadow: var(--shadow);
-}
-
-.timeline-item {
-  padding: 1.35rem;
-}
-
-.timeline-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: baseline;
-}
-
-.timeline-meta h3,
-.project-card h3 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-.timeline-org {
-  margin-top: 0.25rem;
-  font-size: 0.75rem;
-  color: var(--accent-light);
-}
-
-.chip-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0;
-  margin: 1rem 0 0;
-}
-
-.chip-list li {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  padding: 0.3rem 0.7rem;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--text-h);
-}
-
-.project-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-  align-items: start;
-}
-
-.project-card {
-  padding: 1.35rem;
-  color: inherit;
-  text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.project-card:hover,
-.writing-item:hover,
-.timeline-item:hover,
-.github-card:hover {
-  border-color: rgba(125, 211, 252, 0.45);
-}
-
-.project-card p {
-  margin: 0.85rem 0 0;
-}
-
-.chip-list-inline {
-  margin-top: 1rem;
-}
-
-.writing-list {
-  max-width: 760px;
-}
-
-.writing-item {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.2rem;
-}
-
-.writing-item span {
-  font-family: var(--mono);
+.dark-action {
+  background: var(--bg);
+  border: 1px solid var(--bg);
   color: var(--accent);
   white-space: nowrap;
 }
 
-.github-card {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
-  box-shadow: var(--shadow);
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  max-width: 760px;
-  transition: border-color 0.2s ease;
+.primary-action:hover,
+.secondary-action:hover,
+.dark-action:hover {
+  transform: translate(-3px, -3px);
 }
 
-.github-card p {
+.primary-action:hover {
+  background: var(--accent-light);
+  box-shadow: 3px 3px 0 var(--accent-border);
+}
+
+.secondary-action:hover {
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-border);
+}
+
+.dark-action:hover {
+  box-shadow: 3px 3px 0 rgba(7, 10, 18, 0.35);
+}
+
+/* ── Bands & section headers ──────────────────── */
+.flow {
+  position: relative;
+}
+
+.band {
+  --cell: var(--cell-base);
+  padding-block: clamp(4.5rem, 9vw, 7rem);
+  scroll-margin-top: 3.5rem;
+  background: var(--bg);
+}
+
+.band-raised {
+  --cell: var(--cell-raised);
+  background: var(--bg-raised);
+  border-block: 1px solid var(--border);
+}
+
+.section-kicker,
+.cell-index,
+.role-period,
+.github-kicker {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.25rem 4rem;
+  align-items: end;
+}
+
+.section-header h2 {
+  margin: 0.9rem 0 0;
+  max-width: 17ch;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.section-lede {
+  max-width: 46ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.section-lede,
+.cell p,
+.about-now p,
+.point-list li {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.flow-anchor {
+  height: clamp(3.25rem, 6vw, 4.5rem);
+}
+
+/* ── Cell grids ───────────────────────────────── */
+.cell-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.cell-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cell-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cell-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.cell {
+  position: relative;
+  padding: 1.9rem 1.6rem 2.1rem;
+  background: var(--cell);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.cell::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cell:hover {
+  background: var(--cell-hover);
+}
+
+.cell:hover::before {
+  transform: scaleX(1);
+}
+
+.cell h3 {
+  margin: 1rem 0 0;
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+}
+
+.cell p {
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.about-now {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+}
+
+.about-now p {
+  max-width: 68ch;
   color: var(--text);
-  font-size: 1rem;
   line-height: 1.8;
 }
 
-.contact-block {
+/* ── Lists & chips ────────────────────────────── */
+.point-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.point-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.6rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-list li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent-light);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+/* ── Experience ───────────────────────────────── */
+.role {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  padding: 0;
+}
+
+.role-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 2rem 1.6rem;
+  border-right: 1px solid var(--border);
+}
+
+.role-period {
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.role-org {
+  color: var(--text-h);
+  font-size: 0.95rem;
+}
+
+.role-body {
+  padding: 2rem 2rem 2.2rem;
+}
+
+.role-body h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+/* ── Projects ─────────────────────────────────── */
+.project-card,
+.project-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-inner {
+  flex: 1;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 
-.contact-links {
+.project-arrow {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.project-card:hover .project-arrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
+.project-card h3 {
+  font-size: 1.35rem;
+}
+
+.cell .project-note {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.project-inner .chip-list {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.github-cta {
+  grid-column: 1 / -1;
+  background: var(--accent);
+  color: #0b1020;
+  padding: 2.2rem 2rem;
+  scroll-margin-top: 5rem;
+}
+
+.github-cta:hover {
+  background: var(--accent-light);
+}
+
+.github-cta::before {
+  display: none;
+}
+
+.github-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+}
+
+.github-kicker {
+  color: rgba(11, 16, 32, 0.7);
+}
+
+.github-cta h3 {
+  margin-top: 0.5rem;
+  color: #0b1020;
+  font-size: 1.6rem;
+}
+
+.cell.github-cta p {
+  max-width: 56ch;
+  color: rgba(11, 16, 32, 0.8);
+}
+
+/* ── Contact ──────────────────────────────────── */
+.contact-cell > div {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.9rem;
 }
 
-.contact-link {
-  width: fit-content;
+.contact-value {
+  color: var(--text-h);
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
 }
 
+.contact-arrow {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.contact-cell:hover .contact-arrow {
+  color: var(--accent);
+  transform: translateX(6px);
+}
+
+/* ── Footer ───────────────────────────────────── */
+.site-footer {
+  background: var(--bg);
+}
+
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.75rem;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.site-footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+/* ── Responsive ───────────────────────────────── */
 @media (max-width: 900px) {
   .navbar {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .section-block {
+  .section-header {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .cell-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cell-grid-2,
+  .cell-grid-3 { grid-template-columns: 1fr; }
+
+  .role {
+    grid-template-columns: 1fr;
+  }
+
+  .role-meta {
+    padding-bottom: 0;
+    border-right: 0;
+  }
+
+  .role-body {
+    padding-top: 1.25rem;
+  }
+
+  .about-now {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .page {
-    width: min(100%, calc(100% - 1rem));
-  }
-
   .hero-inner {
     padding: 5rem 0 4rem;
   }
 
-  .timeline-meta,
-  .writing-item {
-    flex-direction: column;
+  .cell-grid-4 { grid-template-columns: 1fr; }
+
+  .cell,
+  .role-meta,
+  .role-body {
+    padding-inline: 1.25rem;
+  }
+
+  .github-cta {
+    padding-inline: 1.25rem;
   }
 }

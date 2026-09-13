@@ -1,8 +1,14 @@
 :root {
   --text: #e2e8f0;
   --text-h: #ffffff;
+  --text-muted: #9aa6b8;
   --bg: #070a12;
+  --bg-raised: #0d1322;
+  --cell-base: #0a0e19;
+  --cell-raised: #111829;
+  --cell-hover: #141c30;
   --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --code-bg: rgba(255, 255, 255, 0.04);
   --accent: #7dd3fc;
   --accent-light: #bfdbfe;
