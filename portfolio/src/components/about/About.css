@@ -1,0 +1,85 @@
+/* Four stones climbing left to right, from the hobby to the career */
+.staircase {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 4px solid var(--stone-300);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.step-block {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 24px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--stone-100);
+  border-top: 4px solid var(--stone-300);
+}
+
+.step:nth-child(1) .step-block { min-height: 200px; }
+.step:nth-child(2) .step-block { min-height: 232px; }
+.step:nth-child(3) .step-block { min-height: 264px; }
+.step:nth-child(4) .step-block { min-height: 296px; border-top-color: var(--gold); }
+
+.courses {
+  width: 32px;
+  height: 24px;
+  margin-bottom: 16px;
+  fill: var(--stone-300);
+  opacity: 0.55;
+}
+
+.courses:has(.is-filled) {
+  opacity: 1;
+}
+
+.courses .is-filled {
+  fill: #8d7650;
+}
+
+.step p {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+}
+
+.about-now {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 8px 32px;
+  margin-top: 32px;
+}
+
+.about-now p {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .staircase {
+    grid-template-columns: 1fr;
+    border-bottom: 0;
+  }
+
+  /* Stacked, the stones widen toward the bottom like a pyramid's courses */
+  .step:nth-child(1) .step-block { margin-inline: 24px; }
+  .step:nth-child(2) .step-block { margin-inline: 16px; }
+  .step:nth-child(3) .step-block { margin-inline: 8px; }
+
+  .step:nth-child(n) .step-block {
+    min-height: 0;
+    border-radius: var(--radius);
+  }
+
+  .about-now {
+    grid-template-columns: 1fr;
+  }
+}

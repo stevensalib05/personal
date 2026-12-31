@@ -1,44 +1,99 @@
 .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem 2rem;
-    background: rgba(7, 10, 18, 0.84);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.navbar.is-solid {
+  background: var(--stone-50);
+  border-color: var(--line);
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
 }
 
 .navbar-brand {
-    color: var(--text-h);
-    text-decoration: none;
-    font-family: var(--mono);
-    font-size: 0.95rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.navbarcontent {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 1rem 1.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+.navbar ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.navbaritem a {
-    color: var(--text);
-    text-decoration: none;
-    font-family: var(--mono);
-    font-size: 0.9rem;
-    transition: color 0.2s ease;
+.navbar nav a {
+  display: block;
+  padding: 6px 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
 }
 
-.navbaritem a:hover {
-    color: var(--accent);
+.navbar nav a:hover {
+  border-bottom-color: var(--stone-300);
+}
+
+.navbar nav a[aria-current] {
+  border-bottom-color: var(--lapis);
+}
+
+/*
+ * Over the hero the right-hand links sit on the photo's sky, which is light
+ * enough for dark text, so the bar stays clear until you scroll.
+ */
+.navbar-toggle {
+  display: none;
+  padding: 6px 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.875rem var(--sans);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar nav {
+    display: none;
+    position: absolute;
+    inset: 56px 0 auto 0;
+    padding: 8px 16px 16px;
+    background: var(--stone-50);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .navbar nav.is-open {
+    display: block;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+  }
+
+  .navbar nav a {
+    padding: 10px 4px;
+  }
 }

@@ -1,0 +1,77 @@
+.pyramid-progress {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 900;
+  width: 88px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--stone-0);
+  box-shadow: 0 4px 16px rgba(31, 26, 19, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.pyramid-progress.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pyramid-progress svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The sun's position comes entirely from its transform */
+.progress-sun {
+  fill: var(--gold);
+}
+
+.progress-block {
+  fill: #8d7650;
+  opacity: 0.14;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease);
+}
+
+.progress-block.is-laid {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.progress-capstone {
+  fill: var(--gold);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.5s var(--ease);
+}
+
+.progress-capstone.is-laid {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.progress-ground {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+@media (max-width: 1239px) {
+  .pyramid-progress {
+    right: 12px;
+    bottom: 12px;
+    width: 56px;
+    padding: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pyramid-progress,
+  .progress-block,
+  .progress-capstone {
+    transition: none;
+  }
+}

@@ -1,0 +1,160 @@
+/*
+ * Wide screens use a widened copy of the photo: the original frame stays sharp on
+ * the right, with an out-of-focus backdrop to the left for the text. Narrow and
+ * upright screens get the original.
+ */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 1000px;
+  overflow: hidden;
+  /* the colour of the sky at the top of the photo */
+  background: #94a5c3;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-scene picture {
+  display: contents;
+}
+
+.hero-scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.hero-text {
+  max-width: min(440px, 42vw);
+}
+
+.hero-text > * {
+  animation: rise 0.7s var(--ease) both;
+}
+
+.hero-text > :nth-child(2) { animation-delay: 0.08s; }
+.hero-text > :nth-child(3) { animation-delay: 0.16s; }
+.hero-text > :nth-child(4) { animation-delay: 0.24s; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+.hero-role {
+  margin-top: 20px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.hero-role span {
+  display: block;
+}
+
+.hero-lede {
+  margin-top: 12px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-actions .btn-ghost {
+  background: rgba(251, 248, 241, 0.72);
+}
+
+.hero-actions .btn-ghost:hover {
+  background: var(--ink);
+}
+
+/* Phones on their side: shrink so the buttons stay on the first screen */
+@media (min-aspect-ratio: 6/5) and (max-height: 560px) {
+  .hero {
+    min-height: 440px;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+    white-space: nowrap;
+  }
+}
+
+/*
+ * Narrow or upright screens: text first, with the photo's own sky running up
+ * into it. Keep this query in step with the <source> in Hero.tsx.
+ */
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .hero-scene {
+    position: relative;
+    order: 2;
+    margin-top: -24px;
+  }
+
+  .hero-scene img {
+    height: auto;
+    max-height: 80svh;
+    object-position: 40% top;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 72px);
+    mask-image: linear-gradient(to bottom, transparent, #000 72px);
+  }
+
+  .hero-content {
+    order: 1;
+    height: auto;
+    padding-top: 80px;
+  }
+
+  .hero-text {
+    max-width: none;
+  }
+
+  .hero-role {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text > * {
+    animation: none;
+  }
+}
